@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品集 | 戏剧影视美术设计</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --surface-hover: #222;
+  --border: #2a2a2a;
+  --text: #e0e0e0;
+  --text-muted: #999;
+  --text-dim: #666;
+  --accent: #c9a84c;
+  --accent-dim: #8b7530;
+  --radius: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  --font-serif: 'Georgia', 'Noto Serif SC', 'STSong', 'SimSun', 'Songti SC', serif;
+  --max-width: 1100px;
+
+  /* MD3 Elevation tokens */
+  --md-elevation-1: 0 1px 2px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.15);
+  --md-elevation-2: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.15);
+  --md-elevation-3: 0 1px 3px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.15);
+  --md-elevation-4: 0 2px 3px rgba(0,0,0,0.3), 0 6px 10px rgba(0,0,0,0.15);
+  --md-elevation-5: 0 4px 4px rgba(0,0,0,0.3), 0 8px 12px rgba(0,0,0,0.15);
+
+  /* MD3 State layer opacities */
+  --md-state-hover: 0.08;
+  --md-state-focus: 0.12;
+  --md-state-press: 0.12;
+
+  /* MD3 Easing */
+  --md-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-easing-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-easing-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-easing-accelerate: cubic-bezier(0.3, 0, 1, 1);
+
+  /* MD3 Duration */
+  --md-dur-short1: 50ms;
+  --md-dur-short2: 100ms;
+  --md-dur-short3: 150ms;
+  --md-dur-short4: 200ms;
+  --md-dur-medium1: 250ms;
+  --md-dur-medium2: 300ms;
+  --md-dur-medium3: 350ms;
+  --md-dur-medium4: 400ms;
+  --md-dur-long1: 450ms;
+  --md-dur-long2: 500ms;
+
+  /* MD3 Ripple */
+  --md-ripple-color: rgba(201, 168, 76, 0.3);
+  --md-ripple-hover: rgba(201, 168, 76, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(15, 15, 15, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: color var(--md-dur-medium1) var(--md-easing-standard);
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width var(--md-dur-medium1) var(--md-easing-standard);
+}
+
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-easter {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all var(--md-dur-medium1) var(--md-easing-standard);
+  opacity: 0.4;
+}
+.nav-easter:hover { color: var(--accent); opacity: 1; }
+
+/* English subtitle style */
+.en-sub {
+  display: block;
+  font-size: 0.78em;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 0.15em;
+  line-height: 1.4;
+}
+
+.en-sub-inline {
+  font-size: 0.78em;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-left: 0.3em;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#ditherCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero .hero-content a,
+.hero .hero-content button {
+  pointer-events: auto;
+}
+
+.hero .hero-content::before {
+  content: '';
+  position: absolute;
+  inset: -4rem -8rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(15,15,15,0.65) 0%, rgba(15,15,15,0.35) 50%, transparent 75%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+
+.hero-scroll {
+  display: inline-block;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: all var(--md-dur-medium1) var(--md-easing-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--md-dur-short3) var(--md-easing-standard);
+  pointer-events: none;
+}
+
+.hero-scroll:hover { color: var(--accent); border-color: var(--accent-dim); }
+.hero-scroll:hover::after { opacity: var(--md-state-hover); }
+.hero-scroll:active::after { opacity: var(--md-state-press); transition-duration: var(--md-dur-short2); }
+
+/* Section common */
+section {
+  padding: 5rem 2rem;
+  scroll-margin-top: 80px;
+}
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 3rem;
+  color: var(--text);
+}
+
+/* About */
+.about-content {
+  position: relative;
+}
+
+.about-photo {
+  float: left;
+  width: 140px;
+  height: 180px;
+  margin: 0 1.8rem 1rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.about-photo-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.about-photo-inner svg {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0.4rem;
+  opacity: 0.25;
+}
+
+.about-photo-inner span {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.about-text {
+  overflow: hidden;
+}
+
+.about-text h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+  color: var(--text);
+  margin-top: 0;
+}
+
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.about-tags span {
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: all var(--md-dur-medium1) var(--md-easing-standard);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.about-tags span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--md-dur-short3) var(--md-easing-standard);
+  pointer-events: none;
+}
+
+.about-tags span:hover { border-color: var(--accent-dim); color: var(--text); }
+.about-tags span:hover::after { opacity: var(--md-state-hover); }
+
+/* Portfolio */
+#portfolio { background: var(--surface); }
+
+.filter-tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.55rem 1.3rem;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  transition: all var(--md-dur-medium1) var(--md-easing-standard);
+  font-family: var(--font-sans);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.filter-tab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--md-dur-short3) var(--md-easing-standard);
+  pointer-events: none;
+}
+
+.filter-tab:hover { border-color: var(--accent-dim); color: var(--text); }
+.filter-tab:hover::after { opacity: var(--md-state-hover); }
+.filter-tab:active::after { opacity: var(--md-state-press); transition-duration: var(--md-dur-short2); }
+.filter-tab.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.filter-tab.active::after { display: none; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  background: var(--bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform var(--md-dur-medium3) var(--md-easing-emphasized),
+              border-color var(--md-dur-medium2) var(--md-easing-standard),
+              box-shadow var(--md-dur-medium2) var(--md-easing-standard);
+  cursor: pointer;
+  box-shadow: var(--md-elevation-1);
+  will-change: transform;
+  position: relative;
+}
+
+.gallery-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--md-dur-medium2) var(--md-easing-standard);
+  background: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), rgba(201,168,76,0.12), transparent 70%);
+}
+
+.gallery-item:hover::before {
+  opacity: 1;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: var(--accent-dim);
+  box-shadow: var(--md-elevation-4);
+}
+
+.gallery-item:active {
+  transform: translateY(-2px) scale(0.99);
+  box-shadow: var(--md-elevation-2);
+  transition-duration: var(--md-dur-short3);
+}
+
+.gallery-image {
+  aspect-ratio: 4/3;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-image-inner {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.gallery-image-inner svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+  opacity: 0.2;
+}
+
+.gallery-info {
+  padding: 1.2rem;
+}
+
+.gallery-info h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.gallery-info p {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.gallery-category {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* === Material Design 3 Ripple Effect === */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--md-ripple-color);
+  transform: scale(0);
+  animation: ripple-anim var(--md-dur-long1) var(--md-easing-standard) forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* === MD3 State Layer (hover overlay) === */
+.state-layer {
+  position: relative;
+}
+
+.state-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--md-dur-short3) var(--md-easing-standard);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.state-layer:hover::after {
+  opacity: var(--md-state-hover);
+}
+
+.state-layer:active::after {
+  opacity: var(--md-state-press);
+  transition-duration: var(--md-dur-short2);
+}
+
+/* === MD3 Elevation Transitions === */
+.md-elevate {
+  transition: box-shadow var(--md-dur-medium1) var(--md-easing-standard),
+              transform var(--md-dur-medium2) var(--md-easing-emphasized);
+}
+
+.md-elevate:hover {
+  box-shadow: var(--md-elevation-4);
+  transform: translateY(-2px);
+}
+
+.md-elevate:active {
+  box-shadow: var(--md-elevation-1);
+  transform: translateY(0);
+  transition-duration: var(--md-dur-short3);
+}
+
+/* === MD3 Card surface reaction === */
+.md-card {
+  transition: background var(--md-dur-short3) var(--md-easing-standard),
+              box-shadow var(--md-dur-medium1) var(--md-easing-standard),
+              transform var(--md-dur-medium2) var(--md-easing-emphasized);
+}
+
+.md-card:hover {
+  background: var(--surface-hover);
+  box-shadow: var(--md-elevation-3);
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #111;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform var(--md-dur-medium4) var(--md-easing-emphasized);
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.carousel-slide-inner {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.carousel-slide-inner svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.5rem;
+  opacity: 0.2;
+}
+
+.carousel-slide-label {
+  display: none;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.55);
+  color: var(--text);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 5;
+  font-family: var(--font-sans);
+}
+
+.carousel:hover .carousel-btn { opacity: 1; }
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+
+.carousel-btn:hover { background: rgba(0,0,0,0.8); }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s;
+}
+
+.carousel-dot.active { background: var(--accent); }
+
+/* Experience Timeline */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  padding-left: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.35rem;
+  top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.timeline-date {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-item h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item h4 {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+.timeline-item p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  max-width: 600px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+footer a {
+  color: var(--accent-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover { color: var(--accent); }
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox-content {
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.8rem; right: 1rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 10;
+  line-height: 1;
+  transition: color var(--md-dur-short3);
+}
+.lightbox-close:hover { color: var(--text); }
+
+.lightbox-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #111;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.lightbox-carousel .carousel-track { height: 100%; }
+.lightbox-carousel .carousel-slide img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+
+.lightbox-carousel .carousel-btn { opacity: 0.8; }
+.lightbox-carousel:hover .carousel-btn { opacity: 1; }
+
+.lightbox-text {
+  padding: 2rem;
+}
+
+.lightbox-text h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+
+.lightbox-text p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Fade in */
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(4px);
+  transition: opacity var(--md-dur-long2) var(--md-easing-decelerate),
+              transform var(--md-dur-long2) var(--md-easing-decelerate),
+              filter var(--md-dur-long1) var(--md-easing-decelerate);
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.fade-section.visible .timeline-item:nth-child(1) { transition-delay: 0s; }
+.fade-section.visible .timeline-item:nth-child(2) { transition-delay: 0.08s; }
+.fade-section.visible .timeline-item:nth-child(3) { transition-delay: 0.16s; }
+.fade-section.visible .timeline-item:nth-child(4) { transition-delay: 0.24s; }
+.fade-section.visible .timeline-item:nth-child(5) { transition-delay: 0.32s; }
+
+.timeline-item {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity var(--md-dur-medium4) var(--md-easing-decelerate),
+              transform var(--md-dur-medium4) var(--md-easing-decelerate);
+}
+
+.fade-section.visible .timeline-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  /* Spacing */
+  section { padding: 4rem 1.5rem; }
+  .section-title { font-size: 1.6rem; margin-bottom: 2rem; }
+
+  /* Hero */
+  .hero { padding: 2rem 1.25rem; min-height: 100vh; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 35% 45%, rgba(201,168,76,0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 65% 55%, rgba(139,115,85,0.06) 0%, transparent 50%);
+  }
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 0.9rem; max-width: 100%; }
+  .hero-subtitle { font-size: 0.7rem; letter-spacing: 2px; }
+
+  /* Nav */
+  nav { padding: 0 0.75rem; }
+  .nav-inner { padding: 0 0.25rem; }
+  .nav-logo { font-size: 0.85rem; letter-spacing: 1px; }
+  .nav-links { gap: 0.5rem; }
+  .nav-links a { font-size: 0.7rem; letter-spacing: 0.5px; }
+  .nav-easter { font-size: 0.8rem; }
+
+  /* About */
+  .about-photo { float: none; margin: 0 auto 1.8rem; width: 130px; height: 160px; }
+  .about-text h3 { font-size: 1.25rem; }
+  .about-text p { font-size: 0.9rem; }
+  .about-tags { gap: 0.5rem; }
+  .about-tags span { padding: 0.3rem 0.8rem; font-size: 0.72rem; }
+
+  /* Gallery */
+  .gallery { grid-template-columns: 1fr; gap: 1.2rem; }
+  .filter-tabs { gap: 0.4rem; }
+  .filter-tab { padding: 0.45rem 0.9rem; font-size: 0.72rem; letter-spacing: 1px; }
+
+  /* Timeline */
+  .timeline { padding-left: 1.2rem; }
+  .timeline-item { padding-left: 1.2rem; margin-bottom: 2.5rem; }
+  .timeline-item::before { left: -1.65rem; width: 8px; height: 8px; }
+  .timeline-item h3 { font-size: 1.05rem; }
+  .timeline-item p { font-size: 0.85rem; }
+
+  /* Lightbox */
+  .lightbox { padding: 0.8rem; }
+  .lightbox-content { max-height: 88vh; border-radius: 6px; }
+  .lightbox-text { padding: 1.2rem; }
+  .lightbox-text h3 { font-size: 1.1rem; }
+  .lightbox-carousel { aspect-ratio: 4/3; }
+
+  /* Footer */
+  footer { padding: 3rem 1.5rem; }
+
+  /* Fade */
+  .fade-section { transform: translateY(30px); }
+  .timeline-item { transform: translateX(-10px); }
+}
+
+
+/* Mobile carousel fix */
+@media (max-width: 768px) {
+  .carousel { aspect-ratio: 3/4; }
+  .carousel-slide img { width: 100%; height: auto; object-fit: contain; }
+}</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">PORTFOLIO</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">关于</a></li>
+      <li><a href="#portfolio" data-i18n="nav_portfolio">作品</a></li>
+      <li><a href="#experience" data-i18n="nav_exp">经历</a></li>
+    </ul>
+    <a href="easter-egg.html" target="_blank" class="nav-easter" title="闲言碎语">✦</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <canvas id="ditherCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-subtitle" data-i18n="hero_subtitle">浙江传媒学院 · 戏剧影视美术设计</div>
+    <h1>王某人<br><span data-i18n="hero_title">作品集</span></h1>
+    <p data-i18n="hero_desc">美术设计 / 3D / 动画方向 · 善于沟通协作 · 具备独立思考能力 · 对影视媒体行业充满热情</p>
+    <a href="#about" class="hero-scroll" data-i18n="hero_cta" data-ripple>了解更多 &darr;</a>
+  </div>
+</section>
+
+<section id="about" class="fade-section">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="about_label">About</div>
+    <h2 class="section-title" data-i18n="about_title">关于我</h2>
+    <div class="about-content">
+      <div class="about-photo">
+        <img src="./images/img-0000.jpg" alt="个人照片" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius);"> alt="个人照片" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius);">
+      </div>
+      <div class="about-text">
+        <h3 data-i18n="about_heading">浙江传媒学院 · 戏剧影视美术设计</h3>
+        <p data-i18n="about_p1">大三在读，2027年应届生，绩点排名前10%（除体育外）。具备成体系的美学理论功底与丰富的实践经验，参与过学校活动策划项目及个体户影视作品。两段不低于半年的实习经历，拒绝学生思维。</p>
+        <p data-i18n="about_p2">熟练运用各类专业软件：Blender、Photoshop、AI、CAD、CapCut 等，以及 AI 工具：Seedence、Midjourney、Gemini、Tripo、Banana 等。具备较强的数据分析能力与逻辑思维，善于沟通协作与独立思考。</p>
+        <p data-i18n="about_p3">求职期望：美术 / 3D / 动画方向，行业不限。MBTI 性格类型：INTP（逻辑学家）—— 富有创造力的发明家，对知识有着不可抑制的渴望。</p>
+        <div class="about-tags">
+          <span>Blender</span>
+          <span>Photoshop</span>
+          <span>CAD</span>
+          <span>Midjourney</span>
+          <span>达芬奇</span>
+          <span>CapCut</span>
+          <span>InDesign</span>
+          <span>AI工具链</span>
+          <span>英语四级</span>
+          <span>普通话二甲</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="fade-section">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="port_label">Portfolio</div>
+    <h2 class="section-title" data-i18n="port_title">作品集</h2>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all" data-i18n="filter_all" data-ripple>全部作品</button>
+      <button class="filter-tab" data-filter="stage" data-i18n="filter_stage" data-ripple>舞台美术设计</button>
+      <button class="filter-tab" data-filter="3d" data-i18n="filter_3d" data-ripple>3D 建模</button>
+      <button class="filter-tab" data-filter="scene" data-i18n="filter_scene" data-ripple>场景制图</button>
+      <button class="filter-tab" data-filter="ai" data-i18n="filter_ai" data-ripple>AI 辅助绘画</button>
+      <button class="filter-tab" data-filter="practice" data-i18n="filter_practice" data-ripple>个人练习</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <!-- ===== 舞台美术设计 ===== -->
+      
+
+<!-- 建模渲染与平面图 -->
+      <div class="gallery-item" data-category="3d" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0001.png" alt="1.png" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0002.png" alt="2.png" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0003.png" alt="3.png" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0004.jpg" alt="4.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0005.png" alt="5.png" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0006.jpg" alt="6.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+          <button class="carousel-btn prev" data-dir="prev">&#10094;</button>
+          <button class="carousel-btn next" data-dir="next">&#10095;</button>
+          <div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_d4">3D 建模</span><h4 data-i18n="title_d5">建模渲染与平面图</h4><p data-i18n="desc_d5">Blender 建模渲染作品，展示三维空间构建与工程制图能力</p></div>
+      </div>
+
+
+
+
+<!-- 分镜与人物设计 -->
+      <div class="gallery-item" data-category="3d" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0007.jpg" alt="1.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0008.jpg" alt="2.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0009.jpg" alt="3.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0010.jpg" alt="4.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0011.jpg" alt="5.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0012.jpg" alt="6.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0013.png" alt="7.png" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+          <button class="carousel-btn prev" data-dir="prev">&#10094;</button>
+          <button class="carousel-btn next" data-dir="next">&#10095;</button>
+          <div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_d4">3D 建模</span><h4 data-i18n="title_d4">分镜与人物设计</h4><p data-i18n="desc_d4">包括分镜草图与角色概念设计，展示前期视觉开发与叙事构想</p></div>
+      </div>
+
+      
+
+<!-- 白蛇传舞台模型 -->
+      <div class="gallery-item" data-category="stage" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0014.jpg" alt="白蛇传舞台气氛图" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0015.jpg" alt="白蛇传舞台构思图纸" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_s1">舞台美术设计</span><h4 data-i18n="title_s1">白蛇传 — 舞台模型</h4><p data-i18n="desc_s1">白蛇传主题舞台立体模型，包含气氛图与构思图纸，展示场景空间布局与材质搭配</p></div>
+      </div>
+      <!-- 徐家汇天主教堂模型 -->
+      <div class="gallery-item" data-category="stage" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0016.png" alt="教堂草稿1" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0017.png" alt="教堂草稿2" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_s2">舞台美术设计</span><h4 data-i18n="title_s2">徐家汇天主教堂 — 立体模型</h4><p data-i18n="desc_s2">以哥特式教堂的尖拱、浮雕、彩色玻璃窗为特征，雪弗板制作，注重造型比例与疏密节奏，还原教堂庄严美感</p></div>
+      </div>
+
+      <!-- ===== 3D建模 ===== -->
+      
+
+<!-- 教父场景建模 -->
+      <div class="gallery-item" data-category="3d" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0018.png" alt="教父场景1" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">1/3</span></div>
+            <div class="carousel-slide"><img src="./images/img-0019.png" alt="教父场景2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/3</span></div>
+            <div class="carousel-slide"><img src="./images/img-0020.png" alt="教父场景参考" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/3</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_d1">3D 建模</span><h4 data-i18n="title_d1">教父 — 场景建模</h4><p data-i18n="desc_d1">经典电影《教父》场景三维重建，还原室内光影氛围与空间结构</p></div>
+      </div>
+      <!-- 西游记3D舞台 -->
+      <div class="gallery-item" data-category="3d" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0021.png" alt="西游记舞台1" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">1/6</span></div>
+            <div class="carousel-slide"><img src="./images/img-0022.png" alt="西游记舞台2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/6</span></div>
+            <div class="carousel-slide"><img src="./images/img-0023.png" alt="西游记舞台3" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/6</span></div>
+            <div class="carousel-slide"><img src="./images/img-0024.png" alt="效果图1" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">4/6</span></div>
+            <div class="carousel-slide"><img src="./images/img-0025.png" alt="效果图2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">5/6</span></div>
+            <div class="carousel-slide"><img src="./images/img-0026.png" alt="构思图" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">6/6</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_d2">3D 建模</span><h4 data-i18n="title_d2">西游记 — 3D舞台场景</h4><p data-i18n="desc_d2">选取第七回孙悟空入八卦炉情节，构建兜率宫内景与丹炉场景，金、赤、玄黑色调象征丹火、天庭与道教玄境</p></div>
+      </div>
+      
+
+      <!-- ===== 场景制图 ===== -->
+      <!-- 霸王别姬 -->
+      <div class="gallery-item" data-category="scene" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0027.jpg" alt="霸王别姬1" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">1/5</span></div>
+            <div class="carousel-slide"><img src="./images/img-0028.jpg" alt="霸王别姬2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/5</span></div>
+            <div class="carousel-slide"><img src="./images/img-0029.jpg" alt="霸王别姬3" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/5</span></div>
+            <div class="carousel-slide"><img src="./images/img-0030.jpg" alt="霸王别姬4" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">4/5</span></div>
+            <div class="carousel-slide"><img src="./images/img-0031.jpg" alt="霸王别姬5" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">5/5</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_c1">场景制图</span><h4 data-i18n="title_c1">霸王别姬 — 场景制图</h4><p data-i18n="desc_c1">京剧经典剧目场景设计，展现舞台空间布局与视觉氛围营造</p></div>
+      </div>
+      <!-- 红楼梦 -->
+      <div class="gallery-item" data-category="scene" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0032.png" alt="红楼梦1" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0033.png" alt="红楼梦2" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_c2">场景制图</span><h4 data-i18n="title_c2">红楼梦 — 场景制图</h4><p data-i18n="desc_c2">古典名著《红楼梦》场景空间设计，还原大观园建筑美学与园林意境</p></div>
+      </div>
+      <!-- 演播厅设计 -->
+      <div class="gallery-item" data-category="scene" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0034.png" alt="演播厅1" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">1/7</span></div>
+            <div class="carousel-slide"><img src="./images/img-0035.png" alt="演播厅2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/7</span></div>
+            <div class="carousel-slide"><img src="./images/img-0036.png" alt="演播厅3" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/7</span></div>
+            <div class="carousel-slide"><img src="./images/img-0037.png" alt="演播厅4" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">4/7</span></div>
+            <div class="carousel-slide"><img src="./images/img-0038.png" alt="演播厅5" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">5/7</span></div>
+            <div class="carousel-slide"><img src="./images/img-0039.png" alt="演播厅6" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">6/7</span></div>
+            <div class="carousel-slide"><img src="./images/img-0040.png" alt="演播厅7" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">7/7</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_c3">场景制图</span><h4 data-i18n="title_c3">演播厅设计</h4><p data-i18n="desc_c3">使用CAD软件进行演播室场景设计，参考传统与虚拟演播室内容，考虑机位运动及控制室布置，含道具图尝试</p></div>
+      </div>
+
+      <!-- ===== AI辅助绘画 ===== -->
+      <!-- AI辅助绘画主作品 -->
+      <div class="gallery-item" data-category="ai" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0041.jpg" alt="AI绘画1" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0042.jpg" alt="AI绘画2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0043.jpg" alt="AI绘画3" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0044.jpg" alt="AI绘画4" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">4/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0045.jpg" alt="AI绘画5" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">5/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0046.jpg" alt="AI绘画6" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">6/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0047.png" alt="AI参考" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">7/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0048.png" alt="AI撕样" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">8/8</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_a1">AI 辅助绘画</span><h4 data-i18n="title_a1">AI 辅助概念设计</h4><p data-i18n="desc_a1">使用 Midjourney 等 AI 工具生成的角色与场景概念图系列，探索数字艺术创作的新可能</p></div>
+      </div>
+
+      <!-- ===== 个人练习 ===== -->
+      <!-- AIGC概念设计 -->
+      <div class="gallery-item" data-category="practice" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0049.png" alt="AIGC1" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">1/3</span></div>
+            <div class="carousel-slide"><img src="./images/img-0050.png" alt="AIGC2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/3</span></div>
+            <div class="carousel-slide"><img src="./images/img-0051.png" alt="AIGC3" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/3</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_p1">个人练习</span><h4 data-i18n="title_p1">AI 协作概念设计</h4><p data-i18n="desc_p1">后《银翼杀手》时代概念——全球生态进入剧毒但充满生命力的"复苏"阶段，探讨自然重生 vs. 数字永生</p></div>
+      </div>
+      <!-- 建模练习 -->
+      <div class="gallery-item" data-category="practice" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0052.png" alt="街道建模" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_p2">个人练习</span><h4 data-i18n="title_p2">夜晚街景 — Blender 建模练习</h4><p data-i18n="desc_p2">Blender 线稿渲染，4K分辨率，还原电影场景中夜晚街景的陈设与灯光氛围</p></div>
+      </div>
+      <!-- 绘画 -->
+      <div class="gallery-item" data-category="practice" data-ripple>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="./images/img-0053.jpg" alt="绘画1" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="carousel-slide"><img src="./images/img-0054.jpg" alt="绘画2" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">2/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0055.jpg" alt="绘画3" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">3/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0056.jpg" alt="绘画4" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">4/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0057.jpg" alt="绘画5" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">5/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0058.jpg" alt="绘画6" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">6/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0059.jpg" alt="绘画7" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">7/8</span></div>
+            <div class="carousel-slide"><img src="./images/img-0060.jpg" alt="绘画8" style="width:100%;height:100%;object-fit:cover;"><span class="carousel-slide-label">8/8</span></div>
+          </div><button class="carousel-btn prev" data-dir="prev">&#10094;</button><button class="carousel-btn next" data-dir="next">&#10095;</button><div class="carousel-dots"></div>
+        </div>
+        <div class="gallery-info"><span class="gallery-category" data-i18n="cat_p3">个人练习</span><h4 data-i18n="title_p3">绘画作品集</h4><p data-i18n="desc_p3">个人手绘与数字绘画练习合集，涵盖多种题材与表现手法</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="fade-section">
+  <div class="section-inner">
+    <div class="section-label" data-i18n="exp_label">Experience</div>
+    <h2 class="section-title" data-i18n="exp_title">项目经历</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025.10 — 2026.03</div>
+        <h3 data-i18n="exp1_title">Centific 公司 — 数据生产实习生</h3>
+        <h4 data-i18n="exp1_role">数据生产实习生</h4>
+        <p data-i18n="exp1_desc">文案撰写：紧扣生产需求与任务意图清单，结合个人创意及新闻时效性，精准撰写各类 Prompt 数据，确保内容贴合应用场景。||数据分析：负责监管团队成员数据产出情况，及时反馈数据质量并开展复盘优化，累计反馈有效数据占总数据的 20%，个人完成数据量占总数据的 10%。||面试培训：为新入职员工梳理工作流程与核心思路，通过一对一沟通、集中会议等形式开展培训，跟进项目进度，助力新人快速融入团队。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2025.09 — 2026.01</div>
+        <h3 data-i18n="exp2_title">微电影《循色》编剧</h3>
+        <h4 data-i18n="exp2_role">编剧</h4>
+        <p data-i18n="exp2_desc">担任微电影《循色》编剧，负责故事构思、剧本撰写与情节设计，从主题立意到人物塑造全程参与，探索视觉叙事与情感表达的融合。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2025.06 — 2025.09</div>
+        <h3 data-i18n="exp3_title">剧院暑期实习</h3>
+        <h4 data-i18n="exp3_role">舞台美术助理</h4>
+        <p data-i18n="exp3_desc">参与商业话剧的舞台制作，协助主美术师完成道具清单管理、布景搭建监督、演出期间的场景切换等工作。深入了解了专业剧院的制作流程与团队协作方式。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2024.10 — 2025.04</div>
+        <h3 data-i18n="exp4_title">AI + 舞台设计探索项目</h3>
+        <h4 data-i18n="exp4_role">独立研究项目</h4>
+        <p data-i18n="exp4_desc">探索 AI 工具（Midjourney、Stable Diffusion）在舞台设计前期概念阶段的应用。建立了一套 AI 辅助设计工作流：从文本提示生成概念图，到筛选、合成、二次创作，最终形成可落地的设计方案。项目成果在校内展览中展出。</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">2024.03 — 2024.06</div>
+        <h3 data-i18n="exp5_title">浙江传媒学院 校艺术团成员</h3>
+        <h4 data-i18n="exp5_role">设计组成员</h4>
+        <p data-i18n="exp5_desc">参与学校"十佳歌手"活动海报制作，担任初稿设计工作，结合活动主题与美学设计原则，完成创意构思与初步视觉呈现。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-i18n="footer_title">戏剧影视美术设计 · 作品集</p>
+  <p style="font-size:0.8rem;color:var(--text-dim);"><span data-i18n="footer_contact">联系方式</span>：<a href="mailto:2625687119@qq.com">2625687119@qq.com</a></p>
+  <p style="font-size:0.8rem;color:var(--text-dim);"><span data-i18n="footer_location">求职意向</span>：<span data-i18n="footer_loc_detail">美术 / 3D / 动画</span></p>
+  <p style="font-size:0.75rem;color:var(--text-dim);margin-top:1.5rem;">&copy; 2026 <span data-i18n="footer_copy">王某人作品集 · 浙江传媒学院 戏剧影视美术设计</span></p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <div class="lightbox-carousel" data-carousel id="lightboxCarousel">
+      <div class="carousel-track" id="lightboxTrack"></div>
+      <button class="carousel-btn prev" data-dir="prev">&#10094;</button>
+      <button class="carousel-btn next" data-dir="next">&#10095;</button>
+      <div class="carousel-dots" id="lightboxDots"></div>
+    </div>
+    <div class="lightbox-text">
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxDesc"></p>
+      <p id="lightboxEnDesc" class="en-sub"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// === Material Design 3 Ripple Effect ===
+document.addEventListener('click', function(e) {
+  const rippleTarget = e.target.closest('[data-ripple]');
+  if (!rippleTarget) return;
+
+  // Prevent double ripple on nested elements
+  if (e.target.closest('[data-ripple]') !== rippleTarget) return;
+
+  const rect = rippleTarget.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const x = e.clientX - rect.left - size / 2;
+  const y = e.clientY - rect.top - size / 2;
+
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple-effect';
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = x + 'px';
+  ripple.style.top = y + 'px';
+
+  // Ensure parent is positioned for ripple containment
+  const pos = getComputedStyle(rippleTarget).position;
+  if (pos === 'static') rippleTarget.style.position = 'relative';
+
+  rippleTarget.appendChild(ripple);
+
+  ripple.addEventListener('animationend', () => ripple.remove());
+});
+
+// === i18n: Render both Chinese + English on page load ===
+const i18n = {
+  zh: {
+    nav_about: '关于',
+    nav_portfolio: '作品',
+    nav_exp: '经历',
+    hero_subtitle: '浙江传媒学院 · 戏剧影视美术设计',
+    hero_title: '作品集',
+    hero_desc: '美术设计 / 3D / 动画方向 · 善于沟通协作 · 具备独立思考能力 · 对影视媒体行业充满热情',
+    hero_cta: '了解更多 ↓',
+    about_label: 'About',
+    about_title: '关于我',
+    about_heading: '浙江传媒学院 · 戏剧影视美术设计',
+    about_p1: '大三在读，2027年应届生，绩点排名前10%（除体育外）。具备成体系的美学理论功底与丰富的实践经验，参与过学校活动策划项目及个体户影视作品。两段不低于半年的实习经历，拒绝学生思维。',
+    about_p2: '熟练运用各类专业软件：Blender、Photoshop、AI、CAD、CapCut 等，以及 AI 工具：Seedence、Midjourney、Gemini、Tripo、Banana 等。具备较强的数据分析能力与逻辑思维，善于沟通协作与独立思考。',
+    about_p3: '求职期望：美术 / 3D / 动画方向，行业不限。MBTI 性格类型：INTP（逻辑学家）—— 富有创造力的发明家，对知识有着不可抑制的渴望。',
+    port_label: 'Portfolio',
+    port_title: '作品集',
+    filter_all: '全部作品',
+    filter_stage: '舞台美术设计',
+    filter_3d: '3D 建模',
+    filter_scene: '场景制图',
+    filter_ai: 'AI 辅助绘画',
+    filter_practice: '个人练习',
+    cat_s1: '舞台美术设计', title_s1: '白蛇传 — 舞台模型', desc_s1: '白蛇传主题舞台立体模型，包含气氛图与构思图纸，展示场景空间布局与材质搭配',
+    cat_s2: '舞台美术设计', title_s2: '徐家汇天主教堂 — 立体模型', desc_s2: '以哥特式教堂的尖拱、浮雕、彩色玻璃窗为特征，雪弗板制作，注重造型比例与疏密节奏，还原教堂庄严美感',
+    cat_d1: '3D 建模', title_d1: '教父 — 场景建模', desc_d1: '经典电影《教父》场景三维重建，还原室内光影氛围与空间结构',
+    cat_d2: '3D 建模', title_d2: '西游记 — 3D舞台场景', desc_d2: '选取第七回孙悟空入八卦炉情节，构建兜率宫内景与丹炉场景，金、赤、玄黑色调象征丹火、天庭与道教玄境',
+    cat_d3: '3D 建模', title_d3: '道具制作', desc_d3: '舞台道具三维建模与制作，涵盖多种材质与结构的设计实践',
+    cat_c1: '场景制图', title_c1: '霸王别姬 — 场景制图', desc_c1: '京剧经典剧目场景设计，展现舞台空间布局与视觉氛围营造',
+
+    cat_d4: '\u0033\u0044 \u5efa\u6a21', title_d4: '\u5206\u955c\u4e0e\u4eba\u7269\u8bbe\u8ba1', desc_d4: '\u5305\u62ec\u5206\u955c\u8349\u56fe\u4e0e\u89d2\u8272\u6982\u5ff5\u8bbe\u8ba1\uff0c\u5c55\u793a\u524d\u671f\u89c6\u89c9\u5f00\u53d1\u4e0e\u53d9\u4e8b\u6784\u60f3',
+    cat_d5: '\u0033\u0044 \u5efa\u6a21', title_d5: '\u5efa\u6a21\u6e32\u67d3\u4e0e\u5e73\u9762\u56fe', desc_d5: '\u0042\u006c\u0065\u006e\u0064\u0065\u0072 \u5efa\u6a21\u6e32\u67d3\u4f5c\u54c1\uff0c\u5c55\u793a\u4e09\u7ef4\u7a7a\u95f4\u6784\u5efa\u4e0e\u5de5\u7a0b\u5236\u56fe\u80fd\u529b',
+
+    cat_c2: '场景制图', title_c2: '红楼梦 — 场景制图', desc_c2: '古典名著《红楼梦》场景空间设计，还原大观园建筑美学与园林意境',
+    cat_c3: '场景制图', title_c3: '演播厅设计', desc_c3: '使用CAD软件进行演播室场景设计，参考传统与虚拟演播室内容，考虑机位运动及控制室布置，含道具图尝试',
+    cat_a1: 'AI 辅助绘画', title_a1: 'AI 辅助概念设计', desc_a1: '使用 Midjourney 等 AI 工具生成的角色与场景概念图系列，探索数字艺术创作的新可能',
+    cat_a2: 'AI 辅助绘画', title_a2: 'AI 绘画参考素材集', desc_a2: '国潮插画、赛博朋克、角色设计等多样化AI生成参考素材合集，涵盖多种风格与主题',
+    cat_p1: '个人练习', title_p1: 'AI 协作概念设计', desc_p1: '后《银翼杀手》时代概念——全球生态进入剧毒但充满生命力的"复苏"阶段，探讨自然重生 vs. 数字永生',
+    cat_p2: '个人练习', title_p2: '夜晚街景 — Blender 建模练习', desc_p2: 'Blender 线稿渲染，4K分辨率，还原电影场景中夜晚街景的陈设与灯光氛围',
+    cat_p3: '个人练习', title_p3: '绘画作品集', desc_p3: '个人手绘与数字绘画练习合集，涵盖多种题材与表现手法',
+    exp_label: 'Experience',
+    exp_title: '项目经历',
+    exp1_title: 'Centific 公司 — 数据生产实习生',
+    exp1_role: '数据生产实习生',
+    exp1_desc: '文案撰写：紧扣生产需求与任务意图清单，结合个人创意及新闻时效性，精准撰写各类 Prompt 数据，确保内容贴合应用场景。||数据分析：负责监管团队成员数据产出情况，及时反馈数据质量并开展复盘优化，累计反馈有效数据占总数据的 20%，个人完成数据量占总数据的 10%。||面试培训：为新入职员工梳理工作流程与核心思路，通过一对一沟通、集中会议等形式开展培训，跟进项目进度，助力新人快速融入团队。',
+    exp2_title: '微电影《循色》编剧',
+    exp2_role: '编剧',
+    exp2_desc: '担任微电影《循色》编剧，负责故事构思、剧本撰写与情节设计，从主题立意到人物塑造全程参与，探索视觉叙事与情感表达的融合。',
+    exp3_title: '剧院暑期实习',
+    exp3_role: '舞台美术助理',
+    exp3_desc: '参与商业话剧的舞台制作，协助主美术师完成道具清单管理、布景搭建监督、演出期间的场景切换等工作。深入了解了专业剧院的制作流程与团队协作方式。',
+    exp4_title: 'AI + 舞台设计探索项目',
+    exp4_role: '独立研究项目',
+    exp4_desc: '探索 AI 工具（Midjourney、Stable Diffusion）在舞台设计前期概念阶段的应用。建立了一套 AI 辅助设计工作流：从文本提示生成概念图，到筛选、合成、二次创作，最终形成可落地的设计方案。项目成果在校内展览中展出。',
+    exp5_title: '浙江传媒学院 校艺术团成员',
+    exp5_role: '设计组成员',
+    exp5_desc: '参与学校"十佳歌手"活动海报制作，担任初稿设计工作，结合活动主题与美学设计原则，完成创意构思与初步视觉呈现。',
+    footer_title: '戏剧影视美术设计 · 作品集',
+    footer_contact: '联系方式',
+    footer_location: '求职意向',
+    footer_loc_detail: '美术 / 3D / 动画',
+    footer_copy: '王某人作品集 · 浙江传媒学院 戏剧影视美术设计'
+  },
+  en: {
+    nav_about: 'About',
+    nav_portfolio: 'Works',
+    nav_exp: 'Experience',
+    hero_subtitle: 'Zhejiang University of Media and Communications · Theatre, Film & TV Art Design',
+    hero_title: 'Portfolio',
+    hero_desc: 'Art Design / 3D / Animation · Collaborative & Independent Thinker · Passionate about Film & Media',
+    hero_cta: 'Learn More ↓',
+    about_label: 'About',
+    about_title: 'About Me',
+    about_heading: 'ZUMC · Theatre, Film & TV Art Design',
+    about_p1: 'Junior year, Class of 2027. GPA top 10% (excl. PE). Solid aesthetic theory foundation with rich practical experience in campus event planning and freelance film/TV productions. Two 6-month+ internships — no "student mindset".',
+    about_p2: 'Proficient in: Blender, Photoshop, Illustrator, CAD, CapCut, DaVinci Resolve, and AI tools including Seedence, Midjourney, Gemini, Tripo, Banana. Strong analytical skills and logical thinking. Excellent at communication and independent problem-solving.',
+    about_p3: 'Career goal: Art Design / 3D / Animation roles. Open to all industries. MBTI: INTP (Logician) — inventive innovator with an unquenchable thirst for knowledge.',
+    port_label: 'Portfolio',
+    port_title: 'Portfolio',
+    filter_all: 'All Works',
+    filter_stage: 'Stage Design',
+    filter_3d: '3D Modeling',
+    filter_scene: 'Scene Drafting',
+    filter_ai: 'AI-Assisted Art',
+    filter_practice: 'Practice',
+    cat_s1: 'Stage Design', title_s1: 'White Snake — Stage Model', desc_s1: 'Stage diorama for the White Snake legend, including mood board and concept sketches',
+    cat_s2: 'Stage Design', title_s2: 'Xujiahui Cathedral — Model', desc_s2: 'Gothic cathedral model with pointed arches and stained glass, crafted from PVC board with precise proportions',
+    cat_d1: '3D Modeling', title_d1: 'The Godfather — Scene Modeling', desc_d1: '3D reconstruction of iconic scenes from The Godfather, capturing interior light and spatial structure',
+    cat_d2: '3D Modeling', title_d2: 'Journey to the West — 3D Stage', desc_d2: 'Chapter 7: Sun Wukong in the Eight Trigrams Furnace, with gold/crimson/black palette symbolizing alchemy and Taoist mysticism',
+    cat_d3: '3D Modeling', title_d3: 'Prop Design', desc_d3: '3D modeling and fabrication of stage props across various materials and structures',
+
+    cat_d4: '\u0033\u0044 \u004d\u006f\u0064\u0065\u006c\u0069\u006e\u0067', title_d4: '\u0053\u0074\u006f\u0072\u0079\u0062\u006f\u0061\u0072\u0064 \u0026 \u0043\u0068\u0061\u0072\u0061\u0063\u0074\u0065\u0072 \u0044\u0065\u0073\u0069\u0067\u006e', desc_d4: '\u0053\u0074\u006f\u0072\u0079\u0062\u006f\u0061\u0072\u0064 \u0073\u006b\u0065\u0074\u0063\u0068\u0065\u0073 \u0061\u006e\u0064 \u0063\u0068\u0061\u0072\u0061\u0063\u0074\u0065\u0072 \u0063\u006f\u006e\u0063\u0065\u0070\u0074 \u0064\u0065\u0073\u0069\u0067\u006e\u0073\u002c \u0073\u0068\u006f\u0077\u0063\u0061\u0073\u0069\u006e\u0067 \u0070\u0072\u0065\u002d\u0076\u0069\u0073\u0075\u0061\u006c \u0064\u0065\u0076\u0065\u006c\u006f\u0070\u006d\u0065\u006e\u0074 \u0061\u006e\u0064 \u006e\u0061\u0072\u0072\u0061\u0074\u0069\u0076\u0065 \u0069\u0064\u0065\u0061\u0074\u0069\u006f\u006e',
+    cat_d5: '\u0033\u0044 \u004d\u006f\u0064\u0065\u006c\u0069\u006e\u0067', title_d5: '\u004d\u006f\u0064\u0065\u006c\u0069\u006e\u0067\u002c \u0052\u0065\u006e\u0064\u0065\u0072\u0069\u006e\u0067 \u0026 \u0046\u006c\u006f\u006f\u0072 \u0050\u006c\u0061\u006e\u0073', desc_d5: '\u0042\u006c\u0065\u006e\u0064\u0065\u0072 \u006d\u006f\u0064\u0065\u0066\u0069\u006e\u0067 \u0061\u006e\u0064 \u0072\u0065\u006e\u0064\u0065\u0072\u0069\u006e\u0067 \u0077\u006f\u0072\u006b\u0073\u002c \u0064\u0065\u006d\u006f\u006e\u0073\u0074\u0072\u0061\u0074\u0069\u006e\u0067 \u0033\u0044 \u0073\u0070\u0061\u0074\u0069\u0061\u006c \u0063\u006f\u006e\u0073\u0074\u0072\u0075\u0063\u0074\u0069\u006f\u006e \u0073\u006b\u0069\u006c\u006c\u0073',
+
+    cat_c1: 'Scene Drafting', title_c1: 'Farewell My Concubine — Scene Design', desc_c1: 'Stage spatial layout and visual atmosphere for the classic Peking Opera repertoire',
+    cat_c2: 'Scene Drafting', title_c2: 'Dream of the Red Chamber — Scene Design', desc_c2: 'Architectural aesthetics and garden意境 of the Grand View Garden from the classic novel',
+    cat_c3: 'Scene Drafting', title_c3: 'Studio Design', desc_c3: 'CAD-based studio scene design referencing traditional and virtual studios, with camera movement and control room layouts',
+    cat_a1: 'AI-Assisted Art', title_a1: 'AI Concept Design', desc_a1: 'Character and scene concept series generated with Midjourney, exploring new frontiers in digital art',
+    cat_a2: 'AI-Assisted Art', title_a2: 'AI Reference Collection', desc_a2: 'Diverse AI-generated references including guochao illustration, cyberpunk, and character design across multiple styles',
+    cat_p1: 'Practice', title_p1: 'AI Collaborative Concept', desc_p1: 'Post-Blade Runner era concept — a world entering toxic yet vibrant "regeneration," exploring natural rebirth vs. digital immortality',
+    cat_p2: 'Practice', title_p2: 'Night Street — Blender Practice', desc_p2: 'Wireframe render at 4K, reconstructing nighttime street scene furnishings and lighting atmosphere',
+    cat_p3: 'Practice', title_p3: 'Drawing Collection', desc_p3: 'Personal collection of hand-drawn and digital painting exercises across various themes and techniques',
+    exp_label: 'Experience',
+    exp_title: 'Experience',
+    exp1_title: 'Centific — Data Production Intern',
+    exp1_role: 'Data Production Intern',
+    exp1_desc: 'Content Writing: Crafted precise Prompt data aligned with production requirements, integrating personal creativity and news timeliness.||Data Analysis: Monitored team output quality, providing feedback and optimization — effective feedback 20% of total data, personal output 10%.||Interview Training: Onboarded new hires through 1-on-1 sessions and group meetings, streamlining workflows for rapid team integration.',
+    exp2_title: 'Micro-film "Color Quest" — Screenwriter',
+    exp2_role: 'Screenwriter',
+    exp2_desc: 'Served as screenwriter for the micro-film "Color Quest," responsible for story conception, script writing, and plot design, participating throughout from theme development to character building.',
+    exp3_title: 'Theatre Summer Internship',
+    exp3_role: 'Stage Design Assistant',
+    exp3_desc: 'Participated in commercial theatre productions, assisting the lead designer with prop inventory, set construction supervision, and scene transitions. Gained deep understanding of professional theatre production workflows.',
+    exp4_title: 'AI + Stage Design Exploration',
+    exp4_role: 'Independent Research Project',
+    exp4_desc: 'Explored AI tools (Midjourney, Stable Diffusion) in early-stage concept design for theatre. Established an AI-assisted workflow from text-prompt generation to curation and refinement. Exhibited on campus.',
+    exp5_title: 'ZUMC Art Troupe Member',
+    exp5_role: 'Design Team Member',
+    exp5_desc: 'Participated in poster design for the campus "Top Ten Singers" competition, responsible for initial draft design, combining event themes with aesthetic design principles for creative concept development.',
+    footer_title: 'Theatre, Film & TV Art Design · Portfolio',
+    footer_contact: 'Contact',
+    footer_location: 'Job Target',
+    footer_loc_detail: 'Art Design / 3D / Animation',
+    footer_copy: 'Wang Portfolio · ZUMC Theatre, Film & TV Art Design'
+  }
+};
+
+// Inline elements that should use en-sub-inline
+const inlineTags = ['A', 'BUTTON', 'SPAN'];
+
+// Render both languages on page load
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  const key = el.dataset.i18n;
+  const zh = i18n.zh[key];
+  const en = i18n.en[key];
+  if (!zh || !en) return;
+
+  const isInline = inlineTags.includes(el.tagName);
+
+  if (isInline) {
+    el.textContent = '';
+    el.appendChild(document.createTextNode(zh));
+    const sub = document.createElement('span');
+    sub.className = 'en-sub-inline';
+    sub.textContent = ' ' + en;
+    el.appendChild(sub);
+  } else {
+    // Support || as line breaks
+    el.innerHTML = '';
+    zh.split('||').forEach((p, i) => {
+      if (i > 0) el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(p));
+    });
+    const sub = document.createElement('span');
+    sub.className = 'en-sub';
+    en.split('||').forEach((p, i) => {
+      if (i > 0) sub.appendChild(document.createElement('br'));
+      sub.appendChild(document.createTextNode(p));
+    });
+    el.appendChild(sub);
+  }
+});
+
+// === Carousel logic ===
+document.querySelectorAll('[data-carousel]').forEach(carousel => {
+  const track = carousel.querySelector('.carousel-track');
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  const prevBtn = carousel.querySelector('[data-dir="prev"]');
+  const nextBtn = carousel.querySelector('[data-dir="next"]');
+  const dotsContainer = carousel.querySelector('.carousel-dots');
+  let current = 0;
+  const total = slides.length;
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); });
+    dotsContainer.appendChild(dot);
+  }
+
+  const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+  function goTo(index) {
+    current = ((index % total) + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+  nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
+
+  let touchStartX = 0;
+  carousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  carousel.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { goTo(current + (diff > 0 ? 1 : -1)); }
+  });
+});
+
+// === Filter functionality ===
+const filterTabs = document.querySelectorAll('.filter-tab');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    filterTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    galleryItems.forEach(item => {
+      item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+    });
+  });
+});
+
+// === Mouse-reactive color glow on gallery ===
+galleryItems.forEach(item => {
+  item.addEventListener('mousemove', function(e) {
+    const rect = this.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    this.style.setProperty('--mx', x + '%');
+    this.style.setProperty('--my', y + '%');
+  });
+  item.addEventListener('mouseleave', function() {
+    this.style.removeProperty('--mx');
+    this.style.removeProperty('--my');
+  });
+});
+
+// === Lightbox (detail view) ===
+const lightbox = document.getElementById('lightbox');
+const lbClose = document.getElementById('lightboxClose');
+const lbTrack = document.getElementById('lightboxTrack');
+const lbDots = document.getElementById('lightboxDots');
+const lbTitle = document.getElementById('lightboxTitle');
+const lbDesc = document.getElementById('lightboxDesc');
+const lbEnDesc = document.getElementById('lightboxEnDesc');
+let lbCarousel = null;
+
+lbClose.addEventListener('click', () => lightbox.classList.remove('active'));
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.classList.remove('active');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') lightbox.classList.remove('active');
+});
+
+galleryItems.forEach(item => {
+  item.addEventListener('click', (e) => {
+    // Don't trigger when clicking carousel buttons
+    if (e.target.closest('.carousel-btn') || e.target.closest('.carousel-dot')) return;
+    e.stopPropagation();
+
+    // Populate images
+    const slides = item.querySelectorAll('.carousel-slide img');
+    lbTrack.innerHTML = '';
+    lbDots.innerHTML = '';
+    if (slides.length > 0) {
+      slides.forEach((img, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        const newImg = document.createElement('img');
+        newImg.src = img.src;
+        newImg.alt = img.alt;
+        slide.appendChild(newImg);
+        lbTrack.appendChild(slide);
+      });
+      // Init carousel
+      if (lbCarousel) {
+        // Reset existing
+        lbTrack.style.transform = '';
+      }
+      lbCarousel = document.getElementById('lightboxCarousel');
+      // Re-init dots
+      initSingleCarousel(lbCarousel);
+    }
+
+    // Populate text
+    const zhTitle = item.querySelector('h4');
+    const zhDesc = item.querySelector('.gallery-info p');
+    lbTitle.textContent = zhTitle ? zhTitle.childNodes[0]?.textContent || zhTitle.textContent : '';
+    lbDesc.textContent = zhDesc ? zhDesc.childNodes[0]?.textContent || zhDesc.textContent : '';
+    // Get English subtitle
+    const enSub = zhDesc ? zhDesc.querySelector('.en-sub') : null;
+    lbEnDesc.textContent = enSub ? enSub.textContent : '';
+
+    lightbox.classList.add('active');
+  });
+});
+
+function initSingleCarousel(el) {
+  if (!el) return;
+  const track = el.querySelector('.carousel-track');
+  const slides = el.querySelectorAll('.carousel-slide');
+  const prevBtn = el.querySelector('[data-dir="prev"]');
+  const nextBtn = el.querySelector('[data-dir="next"]');
+  const dotsContainer = el.querySelector('.carousel-dots');
+  if (!track || slides.length === 0) return;
+
+  let current = 0;
+  const total = slides.length;
+  dotsContainer.innerHTML = '';
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); });
+    dotsContainer.appendChild(dot);
+  }
+  const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+  function goTo(index) {
+    current = ((index % total) + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  if (prevBtn) prevBtn.onclick = (e) => { e.stopPropagation(); goTo(current - 1); };
+  if (nextBtn) nextBtn.onclick = (e) => { e.stopPropagation(); goTo(current + 1); };
+
+  let touchX = 0;
+  el.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; });
+  el.addEventListener('touchend', (e) => {
+    const diff = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+  });
+}
+
+// === Scroll fade-in ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+
+// === Smooth scroll offset for fixed nav ===
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const navHeight = 80;
+      const targetPos = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+      window.scrollTo({ top: targetPos, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+<script>
+// === Bayer Dithering Canvas 2D Hero ===
+(function() {
+  var canvas = document.getElementById('ditherCanvas');
+  var hero = document.querySelector('.hero');
+  if (!canvas || !hero) return;
+
+  // Mobile: skip heavy dither, use CSS gradient instead
+  if (window.innerWidth < 768) { canvas.style.display = 'none'; return; }
+
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  canvas.width = 400; canvas.height = 400;
+
+  // 8x8 Bayer — fine, refined dither
+  var bayer8 = new Uint8Array([
+     0,32, 8,40, 2,34,10,42, 48,16,56,24,50,18,58,26,
+    12,44, 4,36,14,46, 6,38, 60,28,52,20,62,30,54,22,
+     3,35,11,43, 1,33, 9,41, 51,19,59,27,49,17,57,25,
+    15,47, 7,39,13,45, 5,37, 63,31,55,23,61,29,53,21
+  ]);
+  var MAT = 8;
+
+  var BUF_W, buf, bufCtx;
+  var mouseX = 0, mouseY = 0, tMouseX = 0, tMouseY = 0;
+  var dissolve = 1, targetDissolve = 1;
+  var ripples = [];
+
+  // Color palettes that cycle over time
+  var palettes = [
+    { name:'gold',   base:[0.078,0.078,0.078], glow1:[0.85,0.72,0.35], glow2:[0.62,0.52,0.25] },
+    { name:'amber',  base:[0.075,0.070,0.065], glow1:[0.90,0.68,0.30], glow2:[0.58,0.42,0.20] },
+    { name:'teal',   base:[0.065,0.078,0.078], glow1:[0.42,0.72,0.68], glow2:[0.28,0.52,0.50] },
+    { name:'violet', base:[0.072,0.065,0.078], glow1:[0.62,0.52,0.78], glow2:[0.42,0.32,0.58] },
+    { name:'warm',   base:[0.078,0.070,0.065], glow1:[0.85,0.62,0.40], glow2:[0.62,0.38,0.26] },
+  ];
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function lerp(a,b,t) { return a + (b-a)*t; }
+
+  function createBuffer() {
+    var w = hero.clientWidth || window.innerWidth;
+    var h = hero.clientHeight || window.innerHeight;
+    BUF_W = w < 500 ? 120 : (w < 900 ? 400 : 520);
+    buf = document.createElement('canvas');
+    buf.width = BUF_W;
+    buf.height = Math.max(Math.round(BUF_W * (h / Math.max(w, 1))), 100);
+    bufCtx = buf.getContext('2d');
+  }
+
+  function resize() {
+    var w = hero.clientWidth || window.innerWidth;
+    var h = hero.clientHeight || window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(w * dpr, 400);
+    canvas.height = Math.max(h * dpr, 400);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    createBuffer();
+  }
+
+  function rgbaStr(rgb, a) {
+    return 'rgba('+Math.round(rgb[0]*255)+','+Math.round(rgb[1]*255)+','+Math.round(rgb[2]*255)+','+a+')';
+  }
+
+  function renderFrame(t) {
+    if (!bufCtx || !buf || buf.width < 10) {
+      ctx.fillStyle = '#0f0f0f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    var bw = buf.width, bh = buf.height;
+    var ts = t * 0.00025; // slow cycle
+
+    // Pick palette and smoothly blend
+    var pi = Math.floor(ts) % palettes.length;
+    var pn = (pi + 1) % palettes.length;
+    var pm = ts % 1;
+    var pa = palettes[pi], pb = palettes[pn];
+
+    function mixCol(prop, t) {
+      return [lerp(pa[prop][0],pb[prop][0],t), lerp(pa[prop][1],pb[prop][1],t), lerp(pa[prop][2],pb[prop][2],t)];
+    }
+    var baseC = mixCol('base', pm);
+    var glow1C = mixCol('glow1', pm);
+    var glow2C = mixCol('glow2', pm);
+
+    bufCtx.fillStyle = rgbaStr(baseC, 1);
+    bufCtx.fillRect(0, 0, bw, bh);
+
+    // Mouse-reactive blob positions (parallax)
+    var mx = tMouseX, my = tMouseY;
+    // --- Organic cloud blobs (random particles, no ellipses) ---
+    // Seed-based pseudo-random for stable frame-to-frame shapes
+    function seededRandom(seed) {
+      var s = Math.sin(seed) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    // Cloud 1 — many small irregular spots
+    var cx1 = bw * (0.38 + mx * 0.08);
+    var cy1 = bh * (0.44 + my * 0.06);
+    var spots1 = 18;
+    for (var s = 0; s < spots1; s++) {
+      var angle = seededRandom(s * 7.13 + Math.floor(ts * 0.3)) * Math.PI * 2;
+      var dist = seededRandom(s * 3.71 + 0.5) * bw * 0.28;
+      var sx = cx1 + Math.cos(angle) * dist + Math.sin(ts + s) * bw * 0.01;
+      var sy = cy1 + Math.sin(angle) * dist * 0.7 + Math.cos(ts * 1.3 + s) * bh * 0.01;
+      var sr = seededRandom(s * 5.19) * bw * 0.15 + bw * 0.04;
+      var spotAlpha = seededRandom(s * 9.31) * 0.12 + 0.03;
+      var g = bufCtx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      g.addColorStop(0, rgbaStr(glow1C, spotAlpha * 1.6));
+      g.addColorStop(0.6, rgbaStr(glow2C, spotAlpha));
+      g.addColorStop(1, rgbaStr(baseC, 0));
+      bufCtx.fillStyle = g;
+      bufCtx.fillRect(0, 0, bw, bh);
+    }
+
+    // Cloud 2 — smaller cluster
+    var cx2 = bw * (0.63 + mx * 0.10);
+    var cy2 = bh * (0.52 + my * 0.06);
+    var spots2 = 14;
+    for (var s = 0; s < spots2; s++) {
+      var angle = seededRandom(s * 5.47 + 10) * Math.PI * 2;
+      var dist = seededRandom(s * 8.33 + 20) * bw * 0.2;
+      var sx = cx2 + Math.cos(angle) * dist + Math.cos(ts * 1.5 + s) * bw * 0.008;
+      var sy = cy2 + Math.sin(angle) * dist * 0.65 + Math.sin(ts + s) * bh * 0.008;
+      var sr = seededRandom(s * 2.86 + 30) * bw * 0.11 + bw * 0.03;
+      var spotAlpha = seededRandom(s * 6.44 + 40) * 0.1 + 0.025;
+      var g = bufCtx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      g.addColorStop(0, rgbaStr(glow1C, spotAlpha * 1.6));
+      g.addColorStop(0.6, rgbaStr(glow2C, spotAlpha));
+      g.addColorStop(1, rgbaStr(baseC, 0));
+      bufCtx.fillStyle = g;
+      bufCtx.fillRect(0, 0, bw, bh);
+    }
+
+    // --- Bayer 8x8 dither (subtle) ---
+    var imgData = bufCtx.getImageData(0, 0, bw, bh);
+    var data = imgData.data;
+    for (var y = 0; y < bh; y++) {
+      for (var x = 0; x < bw; x++) {
+        var i = (y * bw + x) * 4;
+        var r = data[i], g = data[i+1], b = data[i+2];
+        var lum = Math.round(0.299*r + 0.587*g + 0.114*b);
+        var thr = Math.round((bayer8[(y&7)*MAT+(x&7)] / 64) * 255);
+        var bwVal = lum > thr ? 175 : 55;
+        var m = dissolve * 0.38;
+        data[i]   = Math.round(r + (bwVal - r) * m);
+        data[i+1] = Math.round(g + (bwVal - g) * m);
+        data[i+2] = Math.round(b + (bwVal - b) * m);
+      }
+    }
+    bufCtx.putImageData(imgData, 0, 0);
+
+    // Bottom fade — smooth transition into about section
+    var fadeH = Math.round(bh * 0.5);
+    var fadeCtx = bufCtx;
+    var fadeGrad = fadeCtx.createLinearGradient(0, bh - fadeH, 0, bh);
+    fadeGrad.addColorStop(0, 'rgba(15,15,15,0)');
+    fadeGrad.addColorStop(0.35, 'rgba(15,15,15,0.2)');
+    fadeGrad.addColorStop(0.65, 'rgba(15,15,15,0.55)');
+    fadeGrad.addColorStop(1, 'rgba(15,15,15,0.98)');
+    fadeCtx.fillStyle = fadeGrad;
+    fadeCtx.fillRect(0, bh - fadeH, bw, fadeH);
+
+    // Scale up
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+
+    // --- Click ripples (on display canvas for smooth circles) ---
+    for (var ri = ripples.length - 1; ri >= 0; ri--) {
+      var rp = ripples[ri];
+      rp.life -= 0.01;
+      if (rp.life <= 0) { ripples.splice(ri, 1); continue; }
+      rp.radius += 6 * rp.life;
+      var alpha = rp.life * 0.55;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(201,168,76,' + alpha + ')';
+      ctx.lineWidth = 3 * rp.life;
+      ctx.stroke();
+    }
+  }
+
+  function updateMouse() {
+    tMouseX += (mouseX - tMouseX) * 0.05;
+    tMouseY += (mouseY - tMouseY) * 0.05;
+  }
+
+  function updateScroll() {
+    var rect = hero.getBoundingClientRect();
+    targetDissolve = clamp(rect.bottom / Math.max(window.innerHeight, 1), 0.0, 1.0);
+  }
+
+  function onMouse(e) {
+    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+  }
+  function onTouch(e) {
+    if (e.touches.length === 1) {
+      mouseX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
+    }
+  }
+  function onClick(e) {
+    var rect = canvas.getBoundingClientRect();
+    var dpr = canvas.width / rect.width;
+    var cx = (e.clientX - rect.left) * dpr;
+    var cy = (e.clientY - rect.top) * dpr;
+    ripples.push({ x: cx, y: cy, radius: 0, life: 1.0 });
+    if (ripples.length > 12) ripples.shift();
+  }
+
+  function loop(ts) {
+    updateMouse();
+    updateScroll();
+    dissolve += (targetDissolve - dissolve) * 0.04;
+    // Frame skip on mobile for performance
+    if (window.innerWidth < 768 && ts - (loop._lastTs || 0) < 80) {
+      requestAnimationFrame(loop);
+      return;
+    }
+    loop._lastTs = ts;
+    renderFrame(ts);
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('mousemove', onMouse, { passive: true });
+  window.addEventListener('touchmove', onTouch, { passive: true });
+  canvas.addEventListener('click', onClick);
+  // Also handle clicks on hero text overlay
+  hero.addEventListener('click', function(e) { onClick(e); });
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
